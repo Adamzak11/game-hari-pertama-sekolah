@@ -1514,6 +1514,9 @@ function salinan(b, r) {
   const c = b.cloneNode(true);
   c.removeAttribute('id'); c.className = b.className.replace(/dipilih|petunjuk|goyang/g, '') + ' salinan';
   c.style.cssText += `;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;`;
+  /* salinan berada di luar bekasnya, jadi bawa saiz tulisan dan warna asal kad */
+  const g = getComputedStyle(b), pilih = b.classList.contains('dipilih'); if (pilih) b.classList.remove('dipilih');
+  c.style.fontSize = g.fontSize; c.style.fontWeight = g.fontWeight; c.style.backgroundColor = g.backgroundColor; if (pilih) b.classList.add('dipilih');
   c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1;
   return c;
 }
