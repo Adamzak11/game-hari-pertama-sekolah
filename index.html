@@ -36,6 +36,7 @@ svg{display:block}
   grid-template:"bar" auto "arah" auto "isi" minmax(0,1fr) "kaki" auto / minmax(0,1fr)}
 .latar{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1}
 .skrin{z-index:0}
+.skrin.baru{pointer-events:none}
 .bar{grid-area:bar;width:100%;display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-width:0}
 .arah{grid-area:arah;width:100%}
 .papan,.pilihan.watak4,.pilihan.tahap2,.borang,.papanPeta,.kadHasil,.tempatSijil,.barisWatak{grid-area:isi;width:100%;min-height:0;min-width:0}
@@ -192,7 +193,7 @@ svg{display:block}
 [data-mod=w] .lok .bt .bin{width:1.9rem;height:1.9rem}
 [data-mod=w] .mangga{width:3.8rem;height:3.8rem;margin:-1.9rem 0 0 -1.9rem}
 [data-mod=w] .aku{right:-3.2rem}[data-mod=w] .aku .mukaBulat{width:4rem;height:4rem}
-[data-mod=l] .lok .gmb{width:min(5.2rem,20vh);height:min(5.2rem,20vh)}
+[data-mod=l] .lok .gmb{width:min(5.2rem,32vh - 2.95rem);height:min(5.2rem,32vh - 2.95rem)}
 [data-mod=l] .skrin.peta.adaSijil:not(.mula){grid-template:"bar arah kaki" auto "bar isi isi" minmax(0,1fr) / auto minmax(0,1fr) auto}
 [data-mod=l] .adaSijil .arah .teks{line-height:1.1}
 
@@ -281,7 +282,10 @@ svg{display:block}
 .slot{grid-area:b;display:flex;justify-content:center;gap:.6rem;width:100%;min-width:0;min-height:0}
 .t-suku .petak{flex:0 1 8rem;height:5rem;font-size:2.4rem;font-weight:600;display:flex;align-items:center;justify-content:center;transition:margin .3s}
 .t-suku .petak.penuh{background:#D9F7DF}
-.cantum .petak:not(:first-child){margin-left:-.750rem;border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.t-suku .cantum .petak{flex:0 0 auto;padding:0;min-width:0}
+.t-suku .cantum .petak:first-child{padding-left:1.8rem}
+.t-suku .cantum .petak:last-child{padding-right:1.8rem}
+.cantum .petak:not(:first-child){margin-left:-.600rem;border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
 .cantum .petak:not(:last-child){border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
 .jubin{grid-area:c}
 .jubin .kad{font-size:2.3rem;font-weight:600;background:#FFF1D0;max-height:7.5rem}
@@ -517,7 +521,7 @@ const AYAT = {
   peta_habis: 'Semua misi siap! Pilih tempat untuk main lagi.',
   peta_kunci: 'Tempat ini belum dibuka. Siapkan tempat yang bercahaya dahulu.',
   cuba_1: 'Tidak mengapa. Cuba lagi.',
-  cuba_2: 'Hampir betul! Cuba sekali lagi.',
+  cuba_2: 'Kamu boleh! Cuba sekali lagi.',
   cuba_3: 'Jangan risau. Cuba lagi.',
   petunjuk: 'Lihat yang bercahaya.',
   tunjuk: 'Lihat tangan ini. Kemudian, giliran kamu.',
@@ -713,7 +717,7 @@ const SIMBOL = {
   pj: `<circle cx="51" cy="41" r="14" fill="#FF9A3D" stroke-width="2.4"/><path d="M37 41h28M51 27v28M41 31c6 5 6 15 0 20M61 31c-6 5-6 15 0 20" stroke-width="2"/>`,
   mz: `<path d="M44 52V31l16-4v20" stroke="#C93A8B" stroke-width="3.6"/><ellipse cx="40.5" cy="52" rx="4.5" ry="3.5" fill="#C93A8B" stroke="none"/><ellipse cx="56.5" cy="48" rx="4.5" ry="3.5" fill="#C93A8B" stroke="none"/>`
 };
-const bukuSim = (w, s) => `<path d="M20 12h54a7 7 0 0 1 7 7v69H29a9 9 0 0 1-9-9z" fill="${w}"/><path d="M29 72h52v16H29a8 8 0 0 1 0-16z" fill="#fff"/><path d="M34 80h43" stroke-width="2"/><rect x="31" y="22" width="40" height="38" rx="7" fill="#fff" stroke-width="2.6"/>${s}`;
+const bukuSim = (w, s) => `<path d="M20 12h54a7 7 0 0 1 7 7v69H29a9 9 0 0 1-9-9z" fill="${w}"/><path d="M29 72h52v16H29a8 8 0 0 1 0-16z" fill="#fff"/><path d="M34 80h43" stroke-width="2"/><rect x="26" y="17" width="50" height="49" rx="8" fill="#fff" stroke-width="2.6"/><g transform="translate(51 41.5) scale(1.24) translate(-51 -41.5)">${s}</g>`;
 
 const BARANG = {
   buku: bukuSim('#3FA7F0', `<path d="M51 28l4 8.5 9 1-6.7 6.3 1.9 9.200-8.200-4.700-8.2 4.7 1.900-9.200-6.700-6.3 9-1z" fill="#FFC93C" stroke-width="2.4"/>`),
@@ -737,7 +741,7 @@ const BARANG = {
   konsol: `<path d="M28 30h44c13 0 20 14 21 30 1 14-11 18-19 8l-5-7H31l-5 7c-8 10-20 6-19-8 1-16 8-30 21-30z" fill="#8D6BE0"/><path d="M31 39v14M24 46h14" stroke="#fff" stroke-width="5"/><g stroke-width="2.6"><circle cx="65" cy="50" r="4.8" fill="#FFC93C"/><circle cx="75" cy="42" r="4.8" fill="#F2545B"/></g>`,
   jam: `<path d="M26 82l-6 9M74 82l6 9"/><path d="M12 30a13 13 0 0 1 20-14zM88 30a13 13 0 0 0-20-14z" fill="#FFC93C"/><circle cx="50" cy="53" r="35" fill="#F2545B"/><circle cx="50" cy="53" r="26" fill="#fff"/><path d="M50 36v17l12 8"/><path d="M50 18v-8" stroke-width="6"/>`,
   tv: `<path d="M36 10l14 16L64 10"/><rect x="8" y="26" width="84" height="56" rx="12" fill="#C98B52"/><rect x="16" y="34" width="54" height="40" rx="9" fill="#9BE1F5"/><path d="M26 58l12-14" stroke="#fff" stroke-width="5"/><circle cx="81" cy="44" r="4.5" fill="#FFC93C" stroke-width="2.6"/><circle cx="81" cy="60" r="4.5" fill="#FFC93C" stroke-width="2.6"/><path d="M26 82l-4 9M74 82l4 9"/>`,
-  baju: `<path d="M35 14L8 30l9 20 11-5v43h44V45l11 5 9-20-27-16c-4 9-26 9-30 0z" fill="#FFC93C"/><path d="M35 14c4 9 26 9 30 0" stroke-width="7" /><path d="M36 15c5 8 23 8 28 0" stroke="#F2545B" stroke-width="3"/><path d="M28 60h44M28 71h44" stroke="#F2545B" stroke-width="5"/><path d="M28 45v43h44V45"/>`,
+  baju: `<path d="M35 14L8 30l9 20 11-5v43h44V45l11 5 9-20-27-16c-4 9-26 9-30 0z" fill="#FFC93C"/><path d="M35 14c4 9 26 9 30 0" stroke-width="7" /><path d="M36 15c5 8 23 8 28 0" stroke="#F2545B" stroke-width="3"/><path d="M29 60h42M29 71h42" stroke="#F2545B" stroke-width="5" stroke-linecap="butt"/><path d="M28 45v43h44V45"/>`,
   meja: `<path d="M20 48v42M80 48v42" stroke-width="11"/><path d="M20 48v42M80 48v42" stroke="#C98B52" stroke-width="5"/><rect x="20" y="42" width="60" height="18" fill="#C98B52"/><rect x="7" y="30" width="86" height="15" rx="6" fill="#F0B676"/><path d="M44 52h12" stroke-width="4"/>`,
   bola: `<circle cx="50" cy="50" r="40" fill="#fff"/><path d="M50 34l15 11-6 18H41l-6-18z" fill="${DAKWAT}"/><path d="M50 34V11M65 45l22-8M59 63l13 19M41 63L28 82M35 45l-22-8"/><path d="M37 13l13 8 13-8zM88 37l-1 20 2-3zM89 40l-9 13 6 11zM74 82l-3-2-15 9zM11 40l9 13-6 11zM26 82l3-2 15 9z" fill="${DAKWAT}" stroke-width="2"/><circle cx="50" cy="50" r="40"/>`,
   topi: `<path d="M14 58c0-24 14-38 34-38s33 13 34 34c10 2 15 8 14 15-14-6-30-8-46-6-12 1-24 4-34 8-3-3-3-8-2-13z" fill="#F2545B"/><path d="M82 54c-14-4-32-5-46-1-8 2-16 4-22 7M48 20c-8 8-12 20-12 33M50 20c10 6 16 17 17 31" stroke-width="2.8"/><circle cx="48" cy="19" r="5" fill="#FFC93C"/>`,
@@ -1564,6 +1568,7 @@ function arahan(ids, demo) {
 }
 function papar(skrin, nama) {
   batalNanti(); hentiDemo(); batalTarik(); lapis.textContent = '';
+  if (pentas.firstChild) skrin.classList.add('baru'); setTimeout(() => skrin.classList.remove('baru'), 350);   /* tekan dua kali tidak terkena skrin seterusnya */
   pentas.textContent = ''; pentas.appendChild(skrin);
   document.documentElement.dataset.skrin = nama;
   ukur(); papanKekunciTelefon();
@@ -1698,13 +1703,19 @@ function mulaMisi(i) {
   if (!(s && s.misi === i && s.tahap === K.tahap)) K.sesi = { misi: i, tahap: K.tahap, soalan: JANA[MISI[i].id](K.tahap), ke: 0, salah: [] };
   simpan(); paparPusingan();
 }
+function paparPusingan(sambung) {
+  try { lukisPusingan(sambung); } catch (e) {     /* data lama rosak: jana soalan baharu */
+    const s = K.sesi; if (!s) throw e;
+    K.sesi = { misi: s.misi, tahap: s.tahap, soalan: JANA[MISI[s.misi].id](s.tahap), ke: 0, salah: [] }; simpan(); lukisPusingan();
+  }
+}
 function catat(k, betul) { const s = K.kemahiran[k] || (K.kemahiran[k] = { betul: 0, salah: 0 }); s[betul ? 'betul' : 'salah']++; }
 
 let masaDiam = 0;
 function setSemulaDiam() { clearTimeout(masaDiam); if (T && !T.siap) masaDiam = setTimeout(() => { if (T && !T.siap && !document.hidden) T.demo(); setSemulaDiam(); }, 15000); }
 ['pointerdown', 'keydown'].forEach((n) => document.addEventListener(n, () => { if (T) { hentiDemo(); setSemulaDiam(); } }, true));
 
-function paparPusingan(sambung) {
+function lukisPusingan(sambung) {
   const ss = K.sesi, m = MISI[ss.misi], q = ss.soalan[ss.ke];
   const s = skrin(m.latar, 'misi t-' + q.j);
   const keluar = el(btnBulat('kePeta', 'peta', 'Peta sekolah'));
@@ -1717,6 +1728,7 @@ function paparPusingan(sambung) {
     arah(ids, senyap) { t.ids = ids; t.bar.tukar(ids); if (!senyap) Suara.sebut(ids); },
     /* 1 = galakkan, 2 = serlahkan petunjuk, 3 dan seterusnya = tunjuk cara */
     salah(k, khas) {
+      const kini = Date.now(); if (kini - (t.masaSalah || 0) < 450) return; t.masaSalah = kini;   /* tekan dua kali dikira sekali */
       t.langkah++; t.salahJumlah++; catat(k, false); simpan(); Bunyi.cubaLagi();
       const a = khas ? [khas] : [];
       if (t.langkah === 1) a.push('cuba_' + (1 + rawak(3)));
@@ -2088,11 +2100,11 @@ function lukisSijil() {                          /* -> Promise<canvas> */
   const W = 1600, H = 1130, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d'), F = "Fredoka, 'Baloo 2', 'Comic Sans MS', sans-serif", fon = (z, b) => `${b || 600} ${z}px ${F}`;
   const tg = K.bintang.CABARAN.every(Boolean) ? 'CABARAN' : 'MULA', n = jumlahBintang(), tarikh = new Date();
-  const btg = Array.from({ length: 15 }, (_, i) => `<g transform="translate(${395 + i * 54} 742) scale(.5)">${BINTANG} fill="${i < n ? '#FFC93C' : '#fff'}" stroke-width="6" ${i < n ? '' : 'stroke="#B9AECB"'}/></g>`).join('');
+  const btg = Array.from({ length: 15 }, (_, i) => `<g transform="translate(${441 + i * 48} 744) scale(.46)">${BINTANG} fill="${i < n ? '#FFC93C' : '#fff'}" stroke-width="6" ${i < n ? '' : 'stroke="#B9AECB"'}/></g>`).join('');
   const isi = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#3E8FDB"/><rect x="26" y="26" width="${W - 52}" height="${H - 52}" rx="46" fill="#FFC93C"/><rect x="46" y="46" width="${W - 92}" height="${H - 92}" rx="34" fill="#FFFAEB"/>
     <svg x="46" y="880" width="${W - 92}" height="204" viewBox="0 0 1508 204"><path d="M0 60q380-70 754-20t754-10v174H0z" fill="#A9DF86"/><path d="M0 120q400-50 754-10t754-6v100H0z" fill="#86CE60"/></svg>
     <g transform="translate(150 190)">${bungaRaya(0, 0, 1.3)}</g><g transform="translate(${W - 150} 190)">${bungaRaya(0, 0, 1.3)}</g>
-    <g ${GARIS}>${btg}<g transform="translate(180 1010) scale(2.3)">${orang(Object.assign({}, WATAK.l1, { mulut: 'gembira', ki: [-44, -118] }))}</g><g transform="translate(${W - 180} 1010) scale(2.3)">${orang(Object.assign({}, WATAK.p2, { mulut: 'gembira', ka: [44, -118] }))}</g><g transform="translate(395 1024) scale(1.9)">${orang(WATAK.p1)}</g><g transform="translate(${W - 395} 1024) scale(1.9)">${orang(WATAK.l2)}</g></g></svg>`;
+    <g ${GARIS}>${btg}<g transform="translate(180 1010) scale(2.3)">${orang(Object.assign({}, WATAK.l1, { mulut: 'gembira', ki: [-44, -118] }))}</g><g transform="translate(${W - 180} 1010) scale(2.3)">${orang(Object.assign({}, WATAK.p2, { mulut: 'gembira', ka: [44, -118] }))}</g><g transform="translate(345 1040) scale(1.9)">${orang(WATAK.p1)}</g><g transform="translate(${W - 345} 1040) scale(1.9)">${orang(WATAK.l2)}</g></g></svg>`;
   const gambar = new Promise((ok) => { const g = new Image(); g.onload = () => ok(g); g.onerror = () => ok(null); g.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(isi); });
   const fonSedia = document.fonts && document.fonts.load ? Promise.all([document.fonts.load(fon(80)), document.fonts.load(fon(40, 500))]).catch(() => {}) : Promise.resolve();
   return Promise.all([gambar, fonSedia]).then((r) => {
